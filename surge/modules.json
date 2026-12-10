@@ -12434,7 +12434,7 @@
   "file": "JD-Cookie-Capture.sgmodule",
   "name": "京东Cookie获取",
   "desc": "拦截京东请求，获取 pt_key/pt_pin，通知显示，复制发给助手。只读 Cookie，不改请求、不做签到。",
-  "category": "功能增强",
+  "category": "其他",
   "source": "手工",
   "updated_at": null,
   "popularity": null,
@@ -16795,7 +16795,7 @@
   "file": "Netease-Cookie.sgmodule",
   "name": "网易云Cookie获取",
   "desc": "拦截网易云请求，获取含 MUSIC_U 的 Cookie，通知显示，去日志/BoxJS 复制。只读 Cookie，不改请求、不做签到。",
-  "category": "功能增强",
+  "category": "其他",
   "source": "手工",
   "updated_at": null,
   "popularity": null,
@@ -16944,7 +16944,8 @@
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/neteasesnailreading.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule"
  },
@@ -25044,17 +25045,16 @@
  },
  {
   "file": "vistakantianxia.sgmodule",
-  "name": "vista看天下",
-  "desc": "Vista看天下会员解锁",
+  "name": "Vista看天下",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
-  "source": "yfamilys.com",
-  "updated_at": null,
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/vistakantianxia.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule"
  },
@@ -26196,7 +26196,8 @@
   "sites_count": 2,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wps-2.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wps-2.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wps-2.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wps-2.sgmodule"
  },
@@ -27050,15 +27051,16 @@
  {
   "file": "xichuangzhu.sgmodule",
   "name": "西窗烛",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "desc": "西窗烛会员解锁",
   "category": "去广告",
-  "source": "son.zhiaon.top",
-  "updated_at": "2026-12-09",
+  "source": "yfamilys.com",
+  "updated_at": null,
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xichuangzhu.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule"
  },
