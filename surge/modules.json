@@ -2938,7 +2938,7 @@
   "desc": "打开哔哩哔哩时自动弹出带二维码的通知，扫码即可保存登录态（仅存本机）；支持直播每日签到、每日任务状态，可选分享与投币，按设定时间自动执行并通知。",
   "category": "功能增强",
   "source": "son.zhiaon.top",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -3535,14 +3535,14 @@
  },
  {
   "file": "blockads.sgmodule",
-  "name": "广告拦截&净化合集",
-  "desc": "🔗 [2026/8/12 14:59:38] (支持约730款APP/小程序)针对部分APP和小程序广告进行拦截，某些APP要清除缓存或者重新安装拦截广告才会生效！规则明细可以查看本插件的注释",
+  "name": "拦截100",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
   "source": "son.zhiaon.top",
-  "updated_at": "2026-11-11",
-  "popularity": 102,
+  "updated_at": "2026-12-09",
+  "popularity": 101,
   "sites_count": 1,
-  "candidates_count": 2,
+  "candidates_count": 1,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/blockads.sgmodule"
   },
@@ -10768,6 +10768,21 @@
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/HongGuo.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HongGuo.sgmodule"
+ },
+ {
+  "file": "HongGuoDuanJu.sgmodule",
+  "name": "红果短剧广告拦截",
+  "desc": "拦截红果短剧及字节系相关广告请求，同时直连内容服务器避免加载异常。由 Loon 插件 hgdj.lpx 转换而来。",
+  "category": "去广告",
+  "source": "手工",
+  "updated_at": null,
+  "popularity": null,
+  "sites_count": null,
+  "candidates_count": null,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HongGuoDuanJu.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HongGuoDuanJu.sgmodule"
  },
  {
   "file": "HongKongToolbar_remove_ads.sgmodule",
@@ -18399,10 +18414,10 @@
  {
   "file": "PinDuoDuo.sgmodule",
   "name": "拼多多去广告与界面极致精简",
-  "desc": "拼多多去广告与界面精简。v14：加了个去广告开关（个人中心 → 服务区最后一个「去广告设置」）。",
+  "desc": "拼多多去广告与界面精简。v16：去广告设置说明改写，补两个长连接 IP（个人中心 → 服务区最后一个「去广告设置」）。",
   "category": "去广告",
   "source": "son.zhiaon.top",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "popularity": 507,
   "sites_count": 5,
   "candidates_count": 7,
@@ -25706,9 +25721,9 @@
   "category": "去广告",
   "source": "hub.kelee.one",
   "updated_at": "2026-10-02",
-  "popularity": 202,
-  "sites_count": 2,
-  "candidates_count": 2,
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/weibo-2.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/weibo-2.lpx"
