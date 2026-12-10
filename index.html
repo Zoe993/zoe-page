@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>模块聚合 — zoe.loc.cc</title>
+<style>
+  :root{
+    --bg:#f4f5f3; --surface:#ffffff; --surface2:#eef1ee; --ink:#171a18; --muted:#5c665f;
+    --line:#dde2dd; --accent:#0e7a55; --accent-ink:#ffffff; --accent-soft:#e2f2ea;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141716; --surface:#1d2120; --surface2:#262b2a; --ink:#eef2ef;
+      --muted:#9aa69e; --line:#303735; --accent:#2fae82; --accent-soft:#173b2e; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+  .back{color:var(--accent);text-decoration:none;font-size:14px}
+  h1{font-size:20px;margin:0 0 4px}
+  .intro{color:var(--muted);margin:0 0 4px;font-size:13px;line-height:1.45}
+  .intro a{color:var(--accent)}
+  .notice{color:#e8b93e;font-size:13px;font-weight:600;margin:0 0 6px}
+  .meta{color:var(--muted);font-size:12px;margin:0 0 10px}
+  .lazy{background:var(--accent-soft);border:1px solid var(--accent);border-radius:10px;
+    padding:10px 12px;margin:0 0 12px}
+  .lazy h2{font-size:15px;margin:0 0 2px}
+  .lazy p{color:var(--muted);font-size:12.5px;margin:0 0 8px;line-height:1.45}
+  .search{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;
+    background:var(--surface);color:var(--ink);font-size:16px;outline:none}
+  .search:focus{border-color:var(--accent)}
+  .cats{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+  .sortnote{color:var(--muted);font-size:12px;margin:8px 0 0}
+  .chip{padding:5px 6px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;
+    flex:1 1 30%;min-width:0;overflow:hidden;text-align:center;
+    background:var(--surface);color:var(--ink);font-size:12.5px;cursor:pointer}
+  .chip .n{color:var(--muted);font-size:10.5px;margin-left:2px}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .chip.on .n{color:var(--accent-ink);opacity:.8}
+  .group{font-size:14px;color:var(--muted);margin:16px 0 0;font-weight:600}
+  .group .n{font-weight:400;font-size:13px}
+  .list{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+  .tag.src{color:var(--muted);background:var(--surface2);border:1px solid var(--line)}
+  .tag{display:inline-block;font-size:11.5px;color:var(--accent);background:var(--accent-soft);
+    border-radius:6px;padding:0 7px;margin-left:6px;vertical-align:2px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .card h2{font-size:15.5px;margin:0 0 1px;word-break:break-all;line-height:1.4}
+  .file{color:var(--muted);font-size:11.5px;margin:0 0 4px;word-break:break-all}
+  .descwrap{margin:0 0 8px}
+  .desc{color:var(--muted);font-size:13.5px;line-height:1.5;margin:0;white-space:pre-line;
+    display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .desc.open{display:block;-webkit-line-clamp:none;line-clamp:none;overflow:visible}
+  .desc-toggle{background:none;border:none;color:var(--accent);font-size:13px;
+    padding:2px 0 0;cursor:pointer}
+  .actions{display:flex;gap:6px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:5px 10px;border-radius:7px;font-size:12.5px;line-height:1.4;
+    text-decoration:none;border:1px solid var(--line);background:var(--surface2);
+    color:var(--ink);cursor:pointer}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .url{margin-top:10px;font-size:12px;color:var(--muted);word-break:break-all;
+    background:var(--surface2);border-radius:8px;padding:8px 10px;display:none}
+  .status{color:var(--muted);text-align:center;padding:32px 0}
+  footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>模块聚合</h1>
+  <p class="notice">此页内容仅朋友间小范围使用，禁止分享传播。</p>
+  <p class="intro">八个来源每日拉取转换（Rule-Hub、ddgksf2013、ree.vki.im、son.zhiaon、kelee、Thelongdarkorg、yfamilys、nutrepo），每种只留最全最新一套，卡片标注来源；其他软件按钮导入其原格式文件，无原格式不显示（Egern 按钮导入的是 Surge 格式模块，Egern 兼容导入）。</p>
+  <div class="lazy">
+    <h2>Surge 懒人配置</h2>
+    <p>整套分流配置（规则、策略组、DNS、广告拦截），已脱敏。导入后把「订阅节点」的
+      policy-path 换成你自己的订阅链接；MITM 证书需在 Surge 里自己生成。</p>
+    <div class="actions">
+      <a class="btn primary" href="surge:///install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2FZoe993%2FMoKuai%2Fmain%2Fconfig%2FZoe-Surge.conf">一键导入 Surge 懒人配置</a>
+      <button class="btn" id="lazy-copy" data-copy="https://raw.githubusercontent.com/Zoe993/MoKuai/main/config/Zoe-Surge.conf">复制配置链接</button>
+    </div>
+    <div class="url" id="lazy-url">https://raw.githubusercontent.com/Zoe993/MoKuai/main/config/Zoe-Surge.conf</div>
+  </div>
+  <p class="meta" id="meta">正在加载模块列表…</p>
+  <input class="search" id="search" type="search" placeholder="搜索模块…" autocomplete="off" />
+  <div class="cats" id="sorts"></div>
+  <p class="sortnote" id="sortnote"></p>
+  <div class="cats" id="cats"></div>
+  <div class="list" id="list"><div class="status">加载中…</div></div>
+  <footer>模块源：<a href="https://github.com/Zoe993/MoKuai" target="_blank" rel="noopener">Zoe993/MoKuai</a> · zoe.loc.cc</footer>
+</div>
+<script>
+// 静态索引：同站一份秒开，后台再从仓库拉最新版刷新。
+// 不再调 GitHub API（未认证限流）也不再逐个拉 140+ 个模块文件。
+var INDEX_LOCAL = "/surge/modules.json";
+var INDEX_REMOTE = "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules.json";
+var modules = [];
+var syncStats = null;
+fetch("https://raw.githubusercontent.com/Zoe993/MoKuai/main/stats.json", { cache: "no-cache" })
+  .then(function(r){ return r.ok ? r.json() : null; })
+  .then(function(s){ if (s) { syncStats = s; if (modules.length) render(); } })
+  .catch(function(){});
+var curCat = "全部";
+var curSort = "popularity"; // 默认按热度排序（Zoe 2026-12-09）
+var SORTS = [["popularity","按热度"],["updated","按更新时间"]];
+// 分类展示顺序，其余分类按数量排在后面
+var CAT_ORDER = ["去广告", "功能增强", "会员解锁", "网络隐私", "其他"];
+
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+// 把模块头的 #!category 归一化成页面分类；没有的按名称/简介关键词兜底
+function normCat(m){
+  // 索引已归并为五大类；旧索引兜底按关键词归类
+  var raw = (m.category || "").trim();
+  if (CAT_ORDER.indexOf(raw) !== -1) return raw;
+  var text = (m.file + " " + m.name + " " + m.desc).toLowerCase();
+  if (/会员|解锁|内购|vip|premium/.test(text)) return "会员解锁";
+  if (/去广告|广告拦截|净化|adblock/.test(text)) return "去广告";
+  if (/dns|隐私|vpn/.test(text)) return "网络隐私";
+  return raw ? "功能增强" : "其他";
+}
+
+function catCounts(){
+  var counts = {};
+  modules.forEach(function(m){ counts[m.cat] = (counts[m.cat] || 0) + 1; });
+  return counts;
+}
+
+function renderCats(){
+  var counts = catCounts();
+  var cats = Object.keys(counts).sort(function(a, b){
+    var ia = CAT_ORDER.indexOf(a), ib = CAT_ORDER.indexOf(b);
+    if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    return counts[b] - counts[a];
+  });
+  var fmtN = function(n){ return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : n; };
+  var html = '<button class="chip' + (curCat === "全部" ? " on" : "") +
+    '" data-cat="全部">全部<span class="n">' + fmtN(modules.length) + "</span></button>";
+  html += cats.map(function(c){
+    return '<button class="chip' + (curCat === c ? " on" : "") + '" data-cat="' + esc(c) + '">' +
+      esc(c) + '<span class="n">' + fmtN(counts[c]) + "</span></button>";
+  }).join("");
+  document.getElementById("cats").innerHTML = html;
+}
+
+function renderSorts(){
+  document.getElementById("sorts").innerHTML = SORTS.map(function(x){
+    return '<button class="chip' + (curSort === x[0] ? " on" : "") +
+      '" data-sort="' + x[0] + '">' + x[1] + "</button>";
+  }).join("");
+  document.getElementById("sortnote").textContent =
+    curSort === "popularity" ? "热度 = 该种类在八个来源中被收录的来源数×100 + 版本数（来源站无下载量数据，以收录广度计）" :
+    curSort === "updated" ? "更新时间为来源站标注或上游仓库最后提交日期，未知的排在最后" : "";
+}
+
+function sortModules(list){
+  var arr = list.slice();
+  if (curSort === "popularity") arr.sort(function(a, b){
+    return ((b.popularity || 0) - (a.popularity || 0)) ||
+           a.file.localeCompare(b.file); });
+  else if (curSort === "updated") arr.sort(function(a, b){
+    if (!a.updated_at && !b.updated_at) return a.file.localeCompare(b.file);
+    if (!a.updated_at) return 1;
+    if (!b.updated_at) return -1;
+    return b.updated_at.localeCompare(a.updated_at) ||
+           a.file.localeCompare(b.file); });
+  return arr;
+}
+
+// 简介默认只显示两行，超出的用箭头展开/收起；本来就短的不显示箭头。
+// 是否超出按显示宽度估算（CJK 按 1、ASCII 按 0.5，卡片一行约 24 个汉字），
+// 避免对 1878 张卡片逐个量高度。字面 \n 转成真换行。
+function descHtml(desc){
+  if (!desc) return "";
+  var text = String(desc).replace(/\\n/g, "\n").trim();
+  if (!text) return "";
+  var width = 0;
+  text.split("\n").forEach(function(line){
+    var w = 0;
+    for (var i = 0; i < line.length; i++)
+      w += line.charCodeAt(i) > 255 ? 1 : 0.5;
+    width += Math.max(1, Math.ceil(w / 24));
+  });
+  var toggle = width > 2 ?
+    '<button class="desc-toggle" type="button">展开 ▾</button>' : "";
+  return '<div class="descwrap"><p class="desc">' + esc(text) + "</p>" + toggle + "</div>";
+}
+
+function cardHtml(m){
+  var raw = m.url;
+  var enc = encodeURIComponent(raw);
+  var f = m.formats || {surge: raw};
+  // 每个按钮导入该客户端的原格式文件（formats 里有才显示）：
+  // Surge surge:///install-module、Loon loon://import?plugin=、
+  // Qx quantumult.app add-resource、Stash link.stash.ws/install-override、
+  // Shadowrocket shadowrocket://install?module=、Egern egern:/modules/new
+  var btns = '<a class="btn primary" href="surge:///install-module?url=' + enc + '">一键导入 Surge</a>';
+  if (f.loon) btns += '<a class="btn" href="loon://import?plugin=' +
+    encodeURIComponent(f.loon) + '">Loon</a>';
+  if (f.qx) btns += '<a class="btn" href="quantumult-x:///add-resource?remote-resource=' +
+    encodeURIComponent(JSON.stringify({rewrite_remote: [f.qx + ", tag=" + m.name]})) +
+    '">Quantumult X</a>';
+  if (f.stash) btns += '<a class="btn" href="stash://install-override?url=' +
+    encodeURIComponent(f.stash) + '">Stash</a>';
+  if (f.shadowrocket) btns += '<a class="btn" href="shadowrocket://install?module=' +
+    encodeURIComponent(f.shadowrocket) + '">Shadowrocket</a>';
+  if (f.egern) btns += '<a class="btn" href="egern:/modules/new?name=' +
+    encodeURIComponent(m.name) + "&url=" + encodeURIComponent(f.egern) + '">Egern·Surge模块</a>';
+  btns += '<button class="btn" data-copy="' + esc(raw) + '">复制订阅链接</button>';
+  return '<div class="card">' +
+    "<h2>" + esc(m.name) + '<span class="tag">' + esc(m.cat) + "</span>" +
+    (m.source ? '<span class="tag src">来源 ' + esc(m.source) + "</span>" : "") +
+    (curSort === "popularity" && m.popularity ?
+      '<span class="tag src">热度 ' + m.popularity + "（" + m.sites_count + " 个来源 · " + m.candidates_count + " 个版本）</span>" : "") +
+    (curSort === "updated" ?
+      '<span class="tag src">' + (m.updated_at ? "更新 " + esc(m.updated_at) : "更新时间未知") + "</span>" : "") +
+    "</h2>" +
+    '<p class="file">' + esc(m.file) + "</p>" +
+    descHtml(m.desc) +
+    '<div class="actions">' + btns + "</div>" +
+    '<div class="url">' + esc(raw) + "</div>" +
+  "</div>";
+}
+
+function render(){
+  var q = document.getElementById("search").value.trim().toLowerCase();
+  var list = document.getElementById("list");
+  renderCats();
+  renderSorts();
+  var shown = modules.filter(function(m){
+    if (curCat !== "全部" && m.cat !== curCat) return false;
+    return !q || (m.file + " " + m.name + " " + m.desc + " " + m.cat + " " + (m.source || "")).toLowerCase().indexOf(q) !== -1;
+  });
+  var todayStr = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date());
+  var todayCount = (syncStats && syncStats.date === todayStr)
+    ? syncStats.updated
+    : modules.filter(function(m){ return m.updated_at === todayStr; }).length;
+  document.getElementById("meta").textContent =
+    "共 " + modules.length + " 个模块" +
+    ((q || curCat !== "全部") ? "，当前显示 " + shown.length + " 个" : "") +
+    " · 每天自动同步 · 今日更新 " + todayCount + " 个";
+  if (!shown.length){ list.innerHTML = '<div class="status">没有匹配的模块</div>'; return; }
+  if (curSort !== "default"){ list.innerHTML = sortModules(shown).map(cardHtml).join(""); return; }
+  if (curCat !== "全部"){ list.innerHTML = shown.map(cardHtml).join(""); return; }
+  // 全部：按分类分组展示
+  var counts = catCounts();
+  var order = CAT_ORDER.filter(function(c){ return counts[c]; })
+    .concat(Object.keys(counts).filter(function(c){ return CAT_ORDER.indexOf(c) === -1; }));
+  list.innerHTML = order.map(function(c){
+    var inCat = shown.filter(function(m){ return m.cat === c; });
+    if (!inCat.length) return "";
+    return '<h3 class="group">' + esc(c) + ' <span class="n">' + inCat.length + " 个</span></h3>" +
+      inCat.map(cardHtml).join("");
+  }).join("");
+}
+
+document.getElementById("sorts").addEventListener("click", function(e){
+  var chip = e.target.closest("[data-sort]");
+  if (!chip) return;
+  curSort = chip.getAttribute("data-sort");
+  render();
+});
+
+document.getElementById("cats").addEventListener("click", function(e){
+  var chip = e.target.closest("[data-cat]");
+  if (!chip) return;
+  curCat = chip.getAttribute("data-cat");
+  render();
+});
+
+document.getElementById("lazy-copy").addEventListener("click", function(){
+  var btn = this, url = btn.getAttribute("data-copy");
+  var box = document.getElementById("lazy-url");
+  function done(){ btn.textContent = "已复制"; setTimeout(function(){ btn.textContent = "复制配置链接"; }, 1500); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done, function(){ box.style.display = "block"; });
+  } else { box.style.display = "block"; }
+});
+
+document.getElementById("search").addEventListener("input", render);
+document.getElementById("list").addEventListener("click", function(e){
+  var toggle = e.target.closest(".desc-toggle");
+  if (toggle){
+    var desc = toggle.parentNode.querySelector(".desc");
+    var open = desc.classList.toggle("open");
+    toggle.textContent = open ? "收起 ▸" : "展开 ▾";
+    return;
+  }
+  var btn = e.target.closest("[data-copy]");
+  if (!btn) return;
+  var url = btn.getAttribute("data-copy");
+  var box = btn.closest(".card").querySelector(".url");
+  function done(){ btn.textContent = "已复制"; setTimeout(function(){ btn.textContent = "复制订阅链接"; }, 1500); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done, function(){ box.style.display = "block"; });
+  } else { box.style.display = "block"; }
+});
+
+var RAW = "https://raw.githubusercontent.com/Zoe993/MoKuai/main/";
+function expandCompact(row){
+  // [file, name, category, source, "fmt:ext,fmt:ext", desc]
+  var stem = row[0].replace(/\.sgmodule$/i, "");
+  var formats = { surge: RAW + "modules/" + row[0] };
+  (row[4] ? row[4].split(",") : []).forEach(function(p){
+    var kv = p.split(":");
+    formats[kv[0]] = RAW + kv[0] + "/" + stem + "." + kv[1];
+  });
+  return { file: row[0], name: row[1], category: row[2],
+           source: row[3], formats: formats, desc: row[5] || "",
+           url: formats.surge, updated_at: row[6] || null,
+           popularity: row[7] || null, sites_count: row[8] || null,
+           candidates_count: row[9] || null };
+}
+function applyIndex(items){
+  if (items.length && Array.isArray(items[0])) items = items.map(expandCompact);
+  modules = items.map(function(it){
+    var m = { file: it.file, name: it.name || it.file.replace(/\.sgmodule$/i, ""),
+              desc: it.desc || "", category: it.category || "", source: it.source || "", formats: it.formats || null, url: it.url,
+              updated_at: it.updated_at || null, popularity: it.popularity || null,
+              sites_count: it.sites_count || null, candidates_count: it.candidates_count || null };
+    m.cat = normCat(m);
+    return m;
+  }).sort(function(a, b){ return a.file.localeCompare(b.file); });
+  render();
+}
+
+function loadIndex(url){
+  return fetch(url, { cache: "no-cache" }).then(function(r){
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  });
+}
+
+loadIndex(INDEX_LOCAL).then(function(items){
+  applyIndex(items);
+  // 后台刷新仓库最新索引，有新模块自动出现；失败就用同站这份
+  loadIndex(INDEX_REMOTE).then(function(fresh){
+    if (JSON.stringify(fresh) !== JSON.stringify(items)) applyIndex(fresh);
+  }).catch(function(){});
+}).catch(function(){
+  loadIndex(INDEX_REMOTE).then(applyIndex).catch(function(){
+    document.getElementById("meta").textContent = "";
+    document.getElementById("list").innerHTML =
+      '<div class="status">模块列表加载失败，稍后刷新试试。<br>' +
+      '也可以直接去 <a href="https://github.com/Zoe993/MoKuai/tree/main/modules">GitHub 仓库</a> 看。</div>';
+  });
+});
+</script>
+</body>
+</html>
