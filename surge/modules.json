@@ -4981,6 +4981,21 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/cjmarketing.sgmodule"
  },
  {
+  "file": "ck-tk.sgmodule",
+  "name": "ck~tk抓取合集",
+  "desc": "联通、京东、夸克、网易云、极核、115、WorkBuddy 凭证抓取。统一显示 wskey/ck/tk，缺失沿用缓存；内容不变60秒内不重复输出凭证日志、不通知。只读请求，本机保存，不写BoxJS。",
+  "category": "功能增强",
+  "source": "手工",
+  "updated_at": null,
+  "popularity": null,
+  "sites_count": null,
+  "candidates_count": null,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ck-tk.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ck-tk.sgmodule"
+ },
+ {
   "file": "clarity.sgmodule",
   "name": "克拉壁纸",
   "desc": "克拉壁纸",
@@ -10751,23 +10766,6 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/hongbanbao.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/hongbanbao.sgmodule"
- },
- {
-  "file": "HongGuo.sgmodule",
-  "name": "红果短剧去广告",
-  "desc": "红果短剧去广告：域名与广告 SDK 规则，并对正常业务域内的 /api/ad/ 请求返回空 JSON。接口内下发的广告需该响应改写才能拦截，需开启 MITM；若遇证书固定导致异常可停用本模块。",
-  "category": "去广告",
-  "source": "son.zhiaon.top",
-  "updated_at": "2026-11-27",
-  "popularity": 303,
-  "sites_count": 3,
-  "candidates_count": 3,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HongGuo.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/HongGuo.plugin",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/HongGuo.stoverride"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HongGuo.sgmodule"
  },
  {
   "file": "HongGuoDuanJu.sgmodule",
@@ -16944,8 +16942,7 @@
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/neteasesnailreading.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule"
  },
@@ -25045,16 +25042,17 @@
  },
  {
   "file": "vistakantianxia.sgmodule",
-  "name": "Vista看天下",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "name": "vista看天下",
+  "desc": "Vista看天下会员解锁",
   "category": "去广告",
-  "source": "son.zhiaon.top",
-  "updated_at": "2026-12-09",
+  "source": "yfamilys.com",
+  "updated_at": null,
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/vistakantianxia.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule"
  },
@@ -26196,8 +26194,7 @@
   "sites_count": 2,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wps-2.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wps-2.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wps-2.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wps-2.sgmodule"
  },
@@ -27051,16 +27048,15 @@
  {
   "file": "xichuangzhu.sgmodule",
   "name": "西窗烛",
-  "desc": "西窗烛会员解锁",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
-  "source": "yfamilys.com",
-  "updated_at": null,
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xichuangzhu.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule"
  },

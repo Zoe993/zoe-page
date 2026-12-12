@@ -1,0 +1,58 @@
+name: Sync module catalog and deploy page
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['index.html', 'surge/modules.json', '.github/workflows/sync-modules.yml']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: module-page-deployment
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Synchronize catalog from module repository
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, urllib.request
+          url = 'https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules.json'
+          with urllib.request.urlopen(url, timeout=45) as response:
+              raw = response.read()
+          data = json.loads(raw)
+          if not isinstance(data, list) or not data:
+              raise SystemExit('Invalid or empty module catalog; deployment cancelled')
+          for item in data:
+              if isinstance(item, dict):
+                  if not item.get('file') or not (item.get('url') or item.get('formats', {}).get('surge')):
+                      raise SystemExit('Invalid module row')
+              elif not isinstance(item, list) or len(item) < 5:
+                  raise SystemExit('Invalid compact module row')
+          path = pathlib.Path('surge/modules.json')
+          path.parent.mkdir(exist_ok=True)
+          path.write_bytes(raw)
+          print('Synchronized module rows:', len(data))
+          PY
+      - name: Prepare static site only
+        run: |
+          mkdir -p _site/surge
+          cp index.html _site/index.html
+          cp surge/modules.json _site/surge/modules.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy synchronized page
+        id: deployment
+        uses: actions/deploy-pages@v4

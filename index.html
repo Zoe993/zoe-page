@@ -314,10 +314,12 @@ function expandCompact(row){
            candidates_count: row[9] || null };
 }
 function applyIndex(items){
-  if (items.length && Array.isArray(items[0])) items = items.map(expandCompact);
+  if (!Array.isArray(items) || !items.length) throw new Error('Invalid module catalog');
+  if (Array.isArray(items[0])) items = items.map(expandCompact);
+  if (items.some(function(it){ return !it || typeof it.file !== 'string' || !(it.url || (it.formats && it.formats.surge)); })) throw new Error('Invalid module row');
   modules = items.map(function(it){
     var m = { file: it.file, name: it.name || it.file.replace(/\.sgmodule$/i, ""),
-              desc: it.desc || "", category: it.category || "", source: it.source || "", formats: it.formats || null, url: it.url,
+              desc: it.desc || "", category: it.category || "", source: it.source || "", formats: it.formats || null, url: (it.formats && it.formats.surge) || it.url,
               updated_at: it.updated_at || null, popularity: it.popularity || null,
               sites_count: it.sites_count || null, candidates_count: it.candidates_count || null };
     m.cat = normCat(m);
@@ -333,14 +335,9 @@ function loadIndex(url){
   });
 }
 
-loadIndex(INDEX_LOCAL).then(function(items){
-  applyIndex(items);
-  // 后台刷新仓库最新索引，有新模块自动出现；失败就用同站这份
-  loadIndex(INDEX_REMOTE).then(function(fresh){
-    if (JSON.stringify(fresh) !== JSON.stringify(items)) applyIndex(fresh);
-  }).catch(function(){});
-}).catch(function(){
-  loadIndex(INDEX_REMOTE).then(applyIndex).catch(function(){
+// 模块仓库为唯一最新来源，同站索引用于网络故障回退。
+loadIndex(INDEX_REMOTE).then(applyIndex).catch(function(){
+  loadIndex(INDEX_LOCAL).then(applyIndex).catch(function(){
     document.getElementById("meta").textContent = "";
     document.getElementById("list").innerHTML =
       '<div class="status">模块列表加载失败，稍后刷新试试。<br>' +
