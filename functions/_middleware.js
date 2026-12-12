@@ -28,7 +28,7 @@ export async function onRequest({request,env,next}) {
     const now=Math.floor(Date.now()/1000);
     if (!csrf || Number(csrf[1])<=now || Number(csrf[1])>now+900 || !equal(csrf[2],await sign(env.AUTH_SECRET,'form|'+url.origin+'|'+csrf[1]))) return page(env,url.origin,true,400);
     const password=params.get('password')||'';
-    if (!equal(await sign(env.AUTH_SECRET,password),await sign(env.AUTH_SECRET,env.SITE_PASSWORD))) return page(env,url.origin,true,401);
+    if (!equal(await sign(env.AUTH_SECRET,password.toLowerCase()),await sign(env.AUTH_SECRET,env.SITE_PASSWORD.toLowerCase()))) return page(env,url.origin,true,401);
     const expires=String(Math.floor(Date.now()/1000)+TTL);
     const token=expires+'.'+await sign(env.AUTH_SECRET,expires+'|'+env.SITE_PASSWORD);
     return new Response(null,{status:303,headers:headers({'Location':'/','Set-Cookie':COOKIE+'='+token+'; Path=/; Max-Age='+TTL+'; HttpOnly; Secure; SameSite=Strict'})});
