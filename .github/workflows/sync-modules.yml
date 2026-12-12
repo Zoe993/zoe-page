@@ -46,9 +46,11 @@ jobs:
           PY
       - name: Prepare static site only
         run: |
-          mkdir -p _site/surge
-          cp index.html _site/index.html
-          cp surge/modules.json _site/surge/modules.json
+          mkdir -p _site
+          python3 - <<'PY'
+          from pathlib import Path
+          Path('_site/index.html').write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=https://zoe.loc.cc/"><title>正在跳转</title><a href="https://zoe.loc.cc/">进入网站</a>', encoding='utf-8')
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
