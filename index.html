@@ -91,9 +91,9 @@
   <footer>模块源：<a href="https://github.com/Zoe993/MoKuai" target="_blank" rel="noopener">Zoe993/MoKuai</a> · zoe.loc.cc</footer>
 </div>
 <script>
-// 静态索引：同站一份秒开，后台再从仓库拉最新版刷新。
-// 不再调 GitHub API（未认证限流）也不再逐个拉 140+ 个模块文件。
-var INDEX_LOCAL = "/surge/modules.json";
+// 优先读取模块仓库；同站副本在远程不可用时回退。
+// 相对路径兼容自定义域名与 GitHub Pages 项目子路径。
+var INDEX_LOCAL = "./surge/modules.json";
 var INDEX_REMOTE = "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules.json";
 var modules = [];
 var syncStats = null;
