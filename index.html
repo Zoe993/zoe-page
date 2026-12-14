@@ -71,7 +71,7 @@
 <div class="wrap">
   <h1>模块聚合</h1>
   <p class="notice">此页内容仅朋友间小范围使用，禁止分享传播。</p>
-  <p class="intro">八个来源每日拉取转换（Rule-Hub、ddgksf2013、ree.vki.im、son.zhiaon、kelee、Thelongdarkorg、yfamilys、nutrepo），每种只留最全最新一套，卡片标注来源；其他软件按钮导入其原格式文件，无原格式不显示（Egern 按钮导入的是 Surge 格式模块，Egern 兼容导入）。</p>
+  <p class="intro">多个来源每日拉取转换并融合（Rule-Hub、ddgksf2013、ree.vki.im、son.zhiaon、kelee、Thelongdarkorg、yfamilys、nutrepo、gholts 等），同类融合所有来源、只并入验证通过的规则，说明标注融合来源，卡片标注来源；其他软件按钮导入其原格式文件，无原格式不显示（Egern 按钮导入的是 Surge 格式模块，Egern 兼容导入）。</p>
   <div class="lazy">
     <h2>Surge 懒人配置</h2>
     <p>整套分流配置（规则、策略组、DNS、广告拦截），已脱敏。导入后把「订阅节点」的
@@ -151,7 +151,7 @@ function renderSorts(){
       '" data-sort="' + x[0] + '">' + x[1] + "</button>";
   }).join("");
   document.getElementById("sortnote").textContent =
-    curSort === "popularity" ? "热度 = 该种类在八个来源中被收录的来源数×100 + 版本数（来源站无下载量数据，以收录广度计）" :
+    curSort === "popularity" ? "热度 = 该种类在多个来源中被收录的来源数×100 + 版本数（来源站无下载量数据，以收录广度计）" :
     curSort === "updated" ? "更新时间为来源站标注或上游仓库最后提交日期，未知的排在最后" : "";
 }
 
