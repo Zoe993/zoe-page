@@ -2158,6 +2158,21 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AutoHome_remove_ads.sgmodule"
  },
  {
+  "file": "aws-lightsail-bandwidth-panel.sgmodule",
+  "name": "AWS Lightsail Bandwidth Panel",
+  "desc": "Show monthly bandwidth for two Lightsail instances in different regions.",
+  "category": "功能增强",
+  "source": "gholts/surge",
+  "updated_at": "2026-10-01",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aws-lightsail-bandwidth-panel.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aws-lightsail-bandwidth-panel.sgmodule"
+ },
+ {
   "file": "axtq.sgmodule",
   "name": "安心天气",
   "desc": "安心天气解锁",
@@ -5300,6 +5315,21 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CosmosFM.sgmodule"
  },
  {
+  "file": "coupang-adblock.sgmodule",
+  "name": "Coupang AdBlock",
+  "desc": "Remove captured Coupang and Coupang Eats sponsored listings, video ads, banners, splash ads and marketing popups. Requires HTTPS decryption.",
+  "category": "去广告",
+  "source": "gholts/surge",
+  "updated_at": "2026-11-10",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/coupang-adblock.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/coupang-adblock.sgmodule"
+ },
+ {
   "file": "covid19.sgmodule",
   "name": "COVID-19面板 @zqzess",
   "desc": "新冠疫情信息监控面板, 切换城市或省需要boxjs, 详情见 https://github.com/zqzess/rule_for_quantumultX/tree/master/js/Mine/covid19",
@@ -7431,13 +7461,13 @@
  {
   "file": "eleme.sgmodule",
   "name": "饿了么",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、gholts/surge（gholts）。",
   "category": "去广告",
-  "source": "son.zhiaon.top",
+  "source": "son.zhiaon.top（奶思）、gholts/surge（gholts）",
   "updated_at": "2026-12-09",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
+  "popularity": 202,
+  "sites_count": 2,
+  "candidates_count": 2,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/eleme.sgmodule"
   },
@@ -9200,6 +9230,21 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gongkaoleida.sgmodule"
  },
  {
+  "file": "gongkaoleidapure.sgmodule",
+  "name": "Hey公考雷达！",
+  "desc": "v1：支持公考雷达 6.8.0。主要功能：去除开屏、弹窗和右下角浮窗广告，去掉首页和我的页面的角标，精简我的页面（去掉活动、帮助中心和省考横条）；精选考试、推荐公告等内容不动。",
+  "category": "去广告",
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-12-13",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gongkaoleidapure.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gongkaoleidapure.sgmodule"
+ },
+ {
   "file": "gongshijilu.sgmodule",
   "name": "工时记录",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
@@ -10812,9 +10857,9 @@
  {
   "file": "HongGuoDuanJu.sgmodule",
   "name": "红果短剧广告拦截",
-  "desc": "拦截红果短剧及字节系相关广告请求，同时直连内容服务器避免加载异常。由 Loon 插件 hgdj.lpx 转换而来。",
+  "desc": "拦截红果短剧及字节系相关广告请求，同时直连内容服务器避免加载异常。由 Loon 插件 hgdj.lpx 转换而来。 融合来源：手工、son.zhiaon.top（许舟）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub。",
   "category": "去广告",
-  "source": "手工",
+  "source": "手工、son.zhiaon.top（许舟）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub",
   "updated_at": null,
   "popularity": null,
   "sites_count": null,
@@ -13045,6 +13090,21 @@
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/jkbd-noads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jkbd-noads.sgmodule"
+ },
+ {
+  "file": "jms-bandwidth-panel.sgmodule",
+  "name": "JMS Bandwidth Panel",
+  "desc": "Show monthly Just My Socks bandwidth.",
+  "category": "功能增强",
+  "source": "gholts/surge",
+  "updated_at": "2026-10-01",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jms-bandwidth-panel.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jms-bandwidth-panel.sgmodule"
  },
  {
   "file": "jparking.sgmodule",
@@ -16251,7 +16311,7 @@
  {
   "file": "module-4.sgmodule",
   "name": "大众点评去广告",
-  "desc": "大众点评去广告：重写请求与响应，覆盖 10 个域名，引用 2 个脚本。 融合来源：son.zhiaon.top（MeChenCC）、son.zhiaon.top（奶思）。",
+  "desc": "大众点评去广告：重写请求与响应，覆盖 103.37.155.60 等 10 个域名，引用 2 个脚本。 融合来源：son.zhiaon.top（MeChenCC）、son.zhiaon.top（奶思）。",
   "category": "去广告",
   "source": "son.zhiaon.top（MeChenCC）、son.zhiaon.top（奶思）",
   "updated_at": "2026-11-17",
@@ -16791,6 +16851,21 @@
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/NarwelRobots_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/NarwelRobots_remove_ads.sgmodule"
+ },
+ {
+  "file": "naver-map-adblock.sgmodule",
+  "name": "Naver Map AdBlock",
+  "desc": "Remove splash/search ads, sponsored markers, banners and marketing popups. Requires HTTPS decryption.",
+  "category": "去广告",
+  "source": "gholts/surge",
+  "updated_at": "2026-11-07",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/naver-map-adblock.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/naver-map-adblock.sgmodule"
  },
  {
   "file": "naver.sgmodule",
@@ -20517,7 +20592,7 @@
  {
   "file": "samsclub.sgmodule",
   "name": "samsclub",
-  "desc": "samsclub：重写请求与响应，覆盖 1 个域名。",
+  "desc": "samsclub：重写请求与响应，覆盖 api-sams.walmartmobile.cn。",
   "category": "去广告",
   "source": "son.zhiaon.top",
   "updated_at": "2026-11-14",
@@ -22282,6 +22357,21 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/styleart.sgmodule"
  },
  {
+  "file": "sub-info-panel.sgmodule",
+  "name": "Sub Info Panel",
+  "desc": "Show subscription usage and expiration.",
+  "category": "功能增强",
+  "source": "gholts/surge",
+  "updated_at": "2026-10-01",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sub-info-panel.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sub-info-panel.sgmodule"
+ },
+ {
   "file": "Sub-Store.sgmodule",
   "name": "Sub-Store(β)",
   "desc": "支持 Surge 正式版的参数设置功能. 测落地功能 ability: http-client-policy, 同步配置的定时 cronexp: 55 23 * * *",
@@ -22757,13 +22847,13 @@
  {
   "file": "TaoBao.sgmodule",
   "name": "淘宝",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、ree.vki.im、hub.kelee.one（RuCu6）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub、son.zhiaon.top（Minis）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、ree.vki.im、gholts/surge（gholts）、hub.kelee.one（RuCu6）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub、son.zhiaon.top（Minis）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、ree.vki.im、hub.kelee.one（RuCu6）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub、son.zhiaon.top（Minis）",
+  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、ree.vki.im、gholts/surge（gholts）、hub.kelee.one（RuCu6）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub、son.zhiaon.top（Minis）",
   "updated_at": "2026-12-09",
-  "popularity": 507,
-  "sites_count": 5,
-  "candidates_count": 7,
+  "popularity": 608,
+  "sites_count": 6,
+  "candidates_count": 8,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TaoBao.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/TaoBao.lpx",
@@ -23339,10 +23429,10 @@
  {
   "file": "tencentvideoadblock.sgmodule",
   "name": "Hey腾讯视频！",
-  "desc": "v1.29：支持腾讯视频 9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、片头和暂停广告及首页信息流广告，精简详情页和个人中心。自定义：模块参数里可隐藏个人中心「更多功能」。",
+  "desc": "v1.31：支持腾讯视频 9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、片头和暂停广告及首页信息流广告，精简详情页和个人中心（去掉「更多功能」），按版本自动改底栏：9.04.66 及以前开着模块冷启动两次，底栏只有首页、会员、我的三个图标；之后的版本把「好物」换成「好片」。自定义：模块参数 tabbar。",
   "category": "功能增强",
   "source": "son.zhiaon.top",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-14",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -28392,13 +28482,13 @@
  {
   "file": "YouTube-ADBlock-Enhanced.sgmodule",
   "name": "YouTube 去广告",
-  "desc": "拦截 YouTube 播放与信息流接口的广告配置，提供后台播放、字幕目标语言与日志记录开关；依赖当前 YouTube 接口协议与 MITM。 融合来源：son.zhiaon.top（devchristian1337 (Minis 转换)）、son.zhiaon.top（Tartarus2014）、son.zhiaon.top（Maasea）、Rule-Hub、ddgksf2013.top（Maasea）、hub.kelee.one（Maasea, VirgilClyne, Choler, DivineEngine, app2smile）、nutrepo.com（Maasea）、son.zhiaon.top（app2smile）。",
+  "desc": "拦截 YouTube 播放与信息流接口的广告配置，提供后台播放、字幕目标语言与日志记录开关；依赖当前 YouTube 接口协议与 MITM。 融合来源：son.zhiaon.top（devchristian1337 (Minis 转换)）、son.zhiaon.top（Tartarus2014）、gholts/surge（gholts）、son.zhiaon.top（Maasea）、Rule-Hub、ddgksf2013.top（Maasea）、hub.kelee.one（Maasea, VirgilClyne, Choler, DivineEngine, app2smile）、nutrepo.com（Maasea）、son.zhiaon.top（app2smile）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（devchristian1337 (Minis 转换)）、son.zhiaon.top（Tartarus2014）、son.zhiaon.top（Maasea）、Rule-Hub、ddgksf2013.top（Maasea）、hub.kelee.one（Maasea, VirgilClyne, Choler, DivineEngine, app2smile）、nutrepo.com（Maasea）、son.zhiaon.top（app2smile）",
+  "source": "son.zhiaon.top（devchristian1337 (Minis 转换)）、son.zhiaon.top（Tartarus2014）、gholts/surge（gholts）、son.zhiaon.top（Maasea）、Rule-Hub、ddgksf2013.top（Maasea）、hub.kelee.one（Maasea, VirgilClyne, Choler, DivineEngine, app2smile）、nutrepo.com（Maasea）、son.zhiaon.top（app2smile）",
   "updated_at": "2026-11-28",
-  "popularity": 610,
-  "sites_count": 6,
-  "candidates_count": 10,
+  "popularity": 711,
+  "sites_count": 7,
+  "candidates_count": 11,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YouTube-ADBlock-Enhanced.sgmodule",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/YouTube-ADBlock-Enhanced.stoverride",
