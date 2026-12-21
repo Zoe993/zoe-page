@@ -71,7 +71,7 @@
 <div class="wrap">
   <h1>模块聚合</h1>
   <p class="notice">此页内容仅朋友间小范围使用，禁止分享传播。</p>
-  <p class="intro">多个来源每日拉取转换并融合（Rule-Hub、ddgksf2013、ree.vki.im、son.zhiaon、kelee、Thelongdarkorg、yfamilys、nutrepo、gholts 等），同类融合所有来源、只并入验证通过的规则，说明标注融合来源，卡片标注来源；其他软件按钮导入其原格式文件，无原格式不显示（Egern 按钮导入的是 Surge 格式模块，Egern 兼容导入）。</p>
+  <p class="intro">多个来源每日拉取转换并融合（Rule-Hub、ddgksf2013、ree.vki.im、son.zhiaon、kelee、Thelongdarkorg、yfamilys、nutrepo、gholts、BOBO Module Hub、qsoyq 等），同类融合所有来源、只并入验证通过的规则，说明标注融合来源，卡片标注来源；其他软件按钮导入其原格式文件，无原格式不显示（Egern 按钮导入的是 Surge 格式模块，Egern 兼容导入）。</p>
   <div class="lazy">
     <h2>Surge 懒人配置</h2>
     <p>整套分流配置（规则、策略组、DNS、广告拦截），已脱敏。导入后把「订阅节点」的
@@ -234,13 +234,21 @@ function render(){
     return !q || (m.file + " " + m.name + " " + m.desc + " " + m.cat + " " + (m.source || "")).toLowerCase().indexOf(q) !== -1;
   });
   var todayStr = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date());
-  var todayCount = (syncStats && syncStats.date === todayStr)
-    ? syncStats.updated
-    : modules.filter(function(m){ return m.updated_at === todayStr; }).length;
+  var statsToday = (syncStats && syncStats.date === todayStr) ? syncStats : null;
+  var todayText;
+  if (statsToday && typeof statsToday.added === "number") {
+    todayText = "今日新增 " + statsToday.added + " 个 · 今日更新 " +
+      statsToday.updated + " 个";
+  } else if (statsToday) {
+    todayText = "今日更新 " + statsToday.updated + " 个";
+  } else {
+    todayText = "今日更新 " +
+      modules.filter(function(m){ return m.updated_at === todayStr; }).length + " 个";
+  }
   document.getElementById("meta").textContent =
     "共 " + modules.length + " 个模块" +
     ((q || curCat !== "全部") ? "，当前显示 " + shown.length + " 个" : "") +
-    " · 每天自动同步 · 今日更新 " + todayCount + " 个";
+    " · 每天自动同步 · " + todayText;
   if (!shown.length){ list.innerHTML = '<div class="status">没有匹配的模块</div>'; return; }
   if (curSort !== "default"){ list.innerHTML = sortModules(shown).map(cardHtml).join(""); return; }
   if (curCat !== "全部"){ list.innerHTML = shown.map(cardHtml).join(""); return; }
