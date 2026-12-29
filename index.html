@@ -251,6 +251,11 @@ function render(){
       statsToday.updated + " 个";
   } else if (statsToday) {
     todayText = "今日更新 " + statsToday.updated + " 个";
+  } else if (syncStats && syncStats.date) {
+    // 今天同步还没跑：保留上次同步数值，不清零，跑完自动更新
+    todayText = "上次同步（" + syncStats.date.slice(5) + "）新增 " +
+      (typeof syncStats.added === "number" ? syncStats.added : 0) +
+      " 个 · 更新 " + syncStats.updated + " 个";
   } else {
     todayText = "今日更新 " +
       modules.filter(function(m){ return m.updated_at === todayStr; }).length + " 个";
